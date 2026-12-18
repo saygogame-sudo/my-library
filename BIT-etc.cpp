@@ -106,29 +106,47 @@ cout << bit.sum(1, 4) << endl; // 7
 cout << bit.get(2) << endl;    // 5    
 */
 
-template <class T>
-ll inversion_count(vector<T> A) {
+
+
+ll count_pairs(vector<ll> A, ll k) {
     int N = A.size();
 
-    CoordinateCompression<T> cc(A);
-
+    CoordinateCompression<ll> cc(A);
     BIT bit(cc.size());
 
     ll ans = 0;
 
     for (int i = 0; i < N; i++) {
-        int x = cc.get(A[i]);
+        // A[j] - A[i] < k
+        // A[j] < A[i] + k
 
-        // これまでに出現した、自分より大きい値の個数
-        ans += i - bit.sum(x + 1);
+        ll upper = A[i] + k;
 
-        // 現在の値を追加
-        bit.add(x, 1);
+        int x = lower_bound(
+            cc.xs.begin(), cc.xs.end(), upper
+        ) - cc.xs.begin();
+
+        // A[j] < A[i] + k を満たす過去の要素数
+        ans += bit.sum(x);
+
+        bit.add(cc.get(A[i]), 1);
     }
 
     return ans;
 }
 /*
-転倒数
+A[i]-A[j]<kとなる組の個数
+k=0のとき　転倒数
+
+使用例
+
+vector<ll> S(N + 1, 0);
+
+for (int i = 0; i < N; i++) {
+    S[i + 1] = S[i] + A[i];
+}
+
+ll ans = count_pairs(S, k);
+（総和がk未満の部分列の個数）
 */
 
