@@ -108,6 +108,7 @@ cout << bit.get(2) << endl;    // 5
 
 
 
+
 ll count_pairs(vector<ll> A, ll k) {
     int N = A.size();
 
@@ -116,24 +117,25 @@ ll count_pairs(vector<ll> A, ll k) {
 
     ll ans = 0;
 
-    for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
         // A[j] - A[i] < k
-        // A[j] < A[i] + k
+        // A[i] > A[j] - k
 
-        ll upper = A[i] + k;
+        ll lower = A[j] - k;
 
-        int x = lower_bound(
-            cc.xs.begin(), cc.xs.end(), upper
+        int x = upper_bound(
+            cc.xs.begin(), cc.xs.end(), lower
         ) - cc.xs.begin();
 
-        // A[j] < A[i] + k を満たす過去の要素数
-        ans += bit.sum(x);
+        // A[i] > A[j] - k の個数
+        ans += j - bit.sum(x);
 
-        bit.add(cc.get(A[i]), 1);
+        bit.add(cc.get(A[j]), 1);
     }
 
     return ans;
 }
+
 /*
 A[i]-A[j]<kとなる組の個数
 k=0のとき　転倒数
