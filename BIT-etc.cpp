@@ -123,7 +123,7 @@ ll count_pairs(vector<ll> A, ll k) {
 
         ll lower = A[j] - k;
 
-        int x = upper_bound(
+        int x = upper_bound(// =kを含むならlower_bound
             cc.xs.begin(), cc.xs.end(), lower
         ) - cc.xs.begin();
 
